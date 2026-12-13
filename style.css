@@ -1,0 +1,398 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --cream: #f8f3e9;
+  --paper: #fffdf8;
+  --gold: #b38a43;
+  --dark: #8f6b2d;
+  --ink: #39332a;
+  --muted: #81786b;
+  --line: #dfd1b6;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Montserrat, sans-serif;
+}
+
+.topbar {
+  height: 64px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffdf8ed;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  font: 700 25px 'Cormorant Garamond', serif;
+  color: var(--dark);
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.rsvp-shortcut {
+  background: var(--dark);
+  color: white;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hero {
+  min-height: calc(100svh - 64px);
+  padding: 55px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  background: radial-gradient(ellipse, #fffdf8, #f8f0df 60%, #eee0c4);
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid #c6a76d66;
+  pointer-events: none;
+}
+
+.ornament {
+  color: var(--gold);
+  letter-spacing: 7px;
+  font-size: 18px;
+  margin: 15px;
+}
+
+.eyebrow,
+.kicker {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.number {
+  color: var(--gold);
+  line-height: .85;
+  margin: 20px 0 25px;
+}
+
+.number span {
+  font: 500 clamp(130px, 32vw, 205px) 'Cormorant Garamond', serif;
+  text-shadow: 2px 3px #d9c08e;
+  letter-spacing: -10px;
+}
+
+.number sup {
+  font: 26px 'Cormorant Garamond', serif;
+  vertical-align: top;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(43px, 10vw, 68px);
+  margin: 12px 0 0;
+}
+
+h2 {
+  font-size: clamp(38px, 8vw, 55px);
+  line-height: .98;
+  margin: 14px 0 22px;
+}
+
+h2 em {
+  color: var(--dark);
+  font-weight: 500;
+}
+
+.subtitle,
+.script {
+  font: italic 22px 'Cormorant Garamond', serif;
+  color: var(--dark);
+}
+
+.date {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-block: 1px solid var(--gold);
+  padding: 13px 25px;
+  margin: 16px 0;
+  color: var(--dark);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.date b {
+  font-size: 13px;
+}
+
+.button,
+.map-button,
+.submit {
+  display: inline-block;
+  background: var(--dark);
+  color: white;
+  text-decoration: none;
+  border: 0;
+  padding: 14px 20px;
+  font: 700 10px Montserrat, sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.button {
+  margin: 18px;
+}
+
+.section {
+  padding: 78px 7%;
+  text-align: center;
+}
+
+.intro {
+  background: var(--paper);
+}
+
+.intro > p:not(.kicker),
+.rsvp > p:not(.kicker) {
+  max-width: 540px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.divider {
+  margin: 30px;
+  color: var(--gold);
+}
+
+.events {
+  background: #f1e8d7;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 850px;
+  margin: 30px auto 18px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 28px 18px;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.icon {
+  font-size: 28px;
+  color: var(--gold);
+}
+
+.card h3 {
+  font-size: 27px;
+  margin: 8px 0;
+}
+
+.card p,
+.card small,
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.map-button {
+  margin-top: 15px;
+  font-size: 9px;
+}
+
+.note {
+  font-style: italic;
+}
+
+.rsvp {
+  background: var(--paper);
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+  margin: 30px auto;
+}
+
+.choices button {
+  padding: 17px;
+  border: 1px solid var(--gold);
+  background: var(--dark);
+  color: white;
+  font: 700 11px Montserrat, sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.choices .no {
+  background: transparent;
+  color: #71685c;
+  border-color: #c9bda9;
+}
+
+.form {
+  max-width: 510px;
+  margin: 25px auto 0;
+  text-align: left;
+  background: #faf6ed;
+  border: 1px solid var(--line);
+  padding: 25px;
+}
+
+.form-title {
+  text-align: center;
+}
+
+.form-title h3 {
+  font-size: 30px;
+  margin: 5px;
+}
+
+.form-title p,
+.privacy {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.form label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  margin: 16px 0 7px;
+}
+
+.form label small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d9cbb2;
+  background: white;
+  font: 13px Montserrat, sans-serif;
+  color: var(--ink);
+  border-radius: 2px;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.submit {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.no-confirm {
+  max-width: 420px;
+  margin: 25px auto;
+  padding: 25px;
+  border: 1px solid var(--line);
+  background: #faf6ed;
+}
+
+.no-confirm h3 {
+  font-size: 27px;
+}
+
+.no-confirm p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.no-confirm button {
+  border: 0;
+  background: none;
+  color: var(--dark);
+  text-decoration: underline;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--dark);
+  min-height: 18px;
+  margin-top: 14px;
+}
+
+.closing {
+  background: linear-gradient(135deg, #eee1c7, #fbf7ef, #eee1c7);
+}
+
+footer {
+  padding: 22px 12px;
+  background: #40382d;
+  color: #e7d5b1;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 620px) {
+  .section {
+    padding: 65px 20px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .form {
+    padding: 20px 16px;
+  }
+
+  .topbar {
+    padding: 0 20px;
+  }
+}

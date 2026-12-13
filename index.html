@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f3e9">
+  <title>Tita S. Salazar | 60th Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">T.S.S. ✦</a>
+    <a class="rsvp-shortcut" href="#rsvp">RSVP ↗</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="ornament">✧　✦　✧</div>
+      <p class="eyebrow">A MILESTONE WORTH CELEBRATING</p>
+      <div class="number"><span>60</span><sup>TH</sup></div>
+      <p class="eyebrow">PLEASE JOIN US TO CELEBRATE</p>
+      <h1>Tita S. Salazar</h1>
+      <p class="subtitle">A beautiful life. A golden milestone.</p>
+      <div class="date">
+        <span>SUNDAY</span>
+        <b>JANUARY 03</b>
+        <span>2027</span>
+      </div>
+      <a class="button" href="#details">EXPLORE THE INVITATION ↓</a>
+      <div class="ornament">✧　✦　✧</div>
+    </section>
+
+    <section class="intro section" id="details">
+      <p class="kicker">WITH LOVE AND GRATITUDE</p>
+      <h2>Sixty Years of<br><em>Grace & Memories</em></h2>
+      <p>Please join us as we celebrate a wonderful milestone and honor a life filled with love, laughter, and cherished memories.</p>
+      <div class="divider">✦</div>
+      <p class="script">Your presence will make this celebration even more special.</p>
+    </section>
+
+    <section class="events section">
+      <p class="kicker">SAVE THE DATE</p>
+      <h2>The Celebration</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">✧</div>
+          <p class="kicker">WHEN</p>
+          <h3>January 3, 2027</h3>
+          <p>Sunday</p>
+          <small>Time: 11am to 2pm</small>
+        </article>
+        <article class="card">
+          <div class="icon">⌖</div>
+          <p class="kicker">WHERE</p>
+          <h3 id="venueName">Lola Cafe Podium</h3>
+          <p id="venueAddress">5/F, The Podium, ADB Ave, Ortigas Center, Mandaluyong City, Kalakhang Maynila.</p>
+          <a class="map-button" id="mapsButton" href="https://www.google.com/maps" target="_blank" rel="noopener">VIEW ON GOOGLE MAPS ↗</a>
+        </article>
+      </div>
+      <p class="note">Venue details will be updated once confirmed. Please check this invitation again for the latest information.</p>
+    </section>
+
+    <section class="rsvp section" id="rsvp">
+      <p class="kicker">KINDLY RESPOND</p>
+      <h2>Will You<br><em>Celebrate With Us?</em></h2>
+      <p>Please let us know if you and your family or group can attend.</p>
+      
+      <div class="choices" id="choices">
+        <button class="yes" id="yesBtn">YES, WE'LL BE THERE ✓</button>
+        <button class="no" id="noBtn">SORRY, WE CAN'T MAKE IT ×</button>
+      </div>
+
+      <form id="rsvpForm" class="form hidden">
+        <div class="form-title">
+          <div class="icon">✦</div>
+          <h3>Guest Confirmation</h3>
+          <p>Please provide the details for your group.</p>
+        </div>
+
+        <label>Your name *</label>
+        <input name="contactName" required placeholder="Name of person submitting">
+
+        <label>Contact number *</label>
+        <input name="phone" type="tel" required placeholder="09XX XXX XXXX">
+
+        <label>Total number attending (including you) *</label>
+        <input name="guestCount" type="number" min="1" max="30" value="1" required>
+
+        <label>Names of everyone attending *</label>
+        <textarea name="guestNames" rows="4" required placeholder="List each attendee's full name, one per line."></textarea>
+
+        <label>Food allergies or dietary restrictions</label>
+        <textarea name="allergies" rows="3" placeholder="List the guest's name and their allergy/restriction. Write None if not applicable."></textarea>
+
+        <label>Additional notes <small>(optional)</small></label>
+        <textarea name="notes" rows="2" placeholder="Anything else we should know?"></textarea>
+
+        <button class="submit" id="submitBtn" type="submit">SUBMIT RSVP →</button>
+        <p class="privacy">Your RSVP details will only be used to organize the celebration.</p>
+      </form>
+
+      <div class="no-confirm hidden" id="noConfirm">
+        <div class="icon">♡</div>
+        <h3>Thank you for letting us know.</h3>
+        <p>We'll miss celebrating with you!</p>
+        <button type="button" id="changeResponse">Change response</button>
+      </div>
+
+      <p id="status" role="status" class="status"></p>
+    </section>
+
+    <section class="closing section">
+      <div class="divider">✦</div>
+      <p class="kicker">A GOLDEN CELEBRATION</p>
+      <h2>We look forward<br>to celebrating with you.</h2>
+      <p class="script">Tita S. Salazar</p>
+      <p class="kicker">JANUARY 03, 2027</p>
+    </section>
+  </main>
+
+  <footer>MADE WITH LOVE　✦　TITA S. SALAZAR • 60TH BIRTHDAY</footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
