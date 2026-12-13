@@ -1,18 +1,18 @@
 
-// Venue details and Google Maps link.
 const INVITATION = {
   venueName: "Lola Cafe - Podium",
   venueAddress: "5/F, The Podium, ADB Ave, Ortigas Center, Mandaluyong City, Kalakhang Maynila.",
   mapsUrl: "https://maps.app.goo.gl/iwV855sv4qHbb7969?g_st=ifm"
 };
 
-// Google Apps Script Web App URL.
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzrHDljmU73ZzqDhXNd-WKdVVByH7318_vZAUOGy8lbnpQzttCgo__qgTvZMaYqulrhKA/exec";
 
+// Venue information.
 document.getElementById("venueName").textContent = INVITATION.venueName;
 document.getElementById("venueAddress").textContent = INVITATION.venueAddress;
 document.getElementById("mapsButton").href = INVITATION.mapsUrl;
 
+// Main elements.
 const choices = document.getElementById("choices");
 const form = document.getElementById("rsvpForm");
 const noConfirm = document.getElementById("noConfirm");
@@ -21,7 +21,93 @@ const status = document.getElementById("status");
 const guestCount = document.getElementById("guestCount");
 const guestNames = document.getElementById("guestNames");
 
-// Check if the contact number already has an RSVP.
+// Popup elements.
+const popup = document.getElementById("rsvpPopup");
+const popupTitle = document.getElementById("popupTitle");
+const popupMessage = document.getElementById("popupMessage");
+
+function showPopup(title, message) {
+  popupTitle.textContent = title;
+  popupMessage.textContent = message;
+  popup.classList.remove("hidden");
+}
+
+document.getElementById("popupClose").addEventListener("click", () => {
+  popup.classList.add("hidden");
+});
+
+// Popup styling.
+const popupStyle = document.createElement("style");
+
+popupStyle.textContent = `
+  .popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 10, 40, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 99999;
+  }
+
+  .popup-overlay.hidden {
+    display: none;
+  }
+
+  .popup-box {
+    width: 100%;
+    max-width: 360px;
+    background: #fff;
+    border-radius: 22px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+    animation: popupAppear .25s ease;
+  }
+
+  .popup-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+  }
+
+  .popup-box h2 {
+    color: #713c91;
+    margin-bottom: 12px;
+  }
+
+  .popup-box p {
+    color: #62566b;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  .popup-box button {
+    width: 100%;
+    border: none;
+    border-radius: 30px;
+    padding: 14px;
+    background: #8050a5;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  @keyframes popupAppear {
+    from {
+      opacity: 0;
+      transform: scale(.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+`;
+
+document.head.appendChild(popupStyle);
+
+// Duplicate contact number checker.
 function checkDuplicatePhone(phone) {
   return new Promise((resolve, reject) => {
     const callbackName = "rsvpCheck_" + Date.now();
@@ -77,19 +163,22 @@ document.getElementById("noBtn").addEventListener("click", () => {
   status.textContent = "";
 });
 
-// Change response button.
+// Change response.
 document.getElementById("changeResponse").addEventListener("click", () => {
   noConfirm.classList.add("hidden");
   choices.classList.remove("hidden");
 });
 
-// RSVP form submission.
+// RSVP submission.
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   status.textContent = "";
 
   if (!GOOGLE_SCRIPT_URL) {
-    status.textContent = "The RSVP spreadsheet connection is not configured yet. Add the Apps Script URL in script.js.";
+    showPopup(
+      "Connection Error",
+      "The RSVP spreadsheet connection is not configured."
+    );
     return;
   }
 
@@ -101,18 +190,19 @@ form.addEventListener("submit", async (e) => {
   const count = Number(guestCount.value);
 
   if (count < 1 || count > 2) {
-    status.textContent = "A maximum of two persons per family/group is allowed.";
+    showPopup(
+      "Guest Limit",
+      "A maximum of two persons per family or group is allowed."
+    );
     return;
   }
 
   if (names.length !== count) {
-    status.textContent = `Please enter exactly ${count} attendee name(s), one per line.`;
+    showPopup(
+      "Missing Guest Names",
+      `Please enter exactly ${count} attendee name(s), one per line.`
+    );
     guestNames.focus();
-    return;
-  }
-
-  if (names.length > 2) {
-    status.textContent = "A maximum of two attendee names is allowed.";
     return;
   }
 
@@ -121,18 +211,23 @@ form.addEventListener("submit", async (e) => {
   btn.textContent = "CHECKING RSVP...";
 
   try {
-    // Check duplicate contact number first.
+    // Check for an existing RSVP.
     const phone = form.querySelector('[name="phone"]').value.trim();
-
     const duplicateCheck = await checkDuplicatePhone(phone);
 
+    if (!duplicateCheck.success) {
+      throw new Error("Unable to verify contact number.");
+    }
+
     if (duplicateCheck.duplicate) {
-      status.textContent =
-        "RSVP Already Submitted 💜 We already received an RSVP using this contact number. There's no need to submit again. Thank you!";
+      showPopup(
+        "Already Registered! 💜",
+        "We already received an RSVP using this contact number. There's no need to submit again. Thank you!"
+      );
       return;
     }
 
-    // Prepare RSVP information.
+    // Prepare RSVP data.
     btn.textContent = "SUBMITTING...";
 
     const data = Object.fromEntries(new FormData(form).entries());
@@ -142,7 +237,7 @@ form.addEventListener("submit", async (e) => {
     data.attendance = "Yes";
     data.submittedAt = new Date().toISOString();
 
-    // Send RSVP to Google Sheets.
+    // Send data to Google Sheets.
     await fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
@@ -162,9 +257,17 @@ form.addEventListener("submit", async (e) => {
       block: "center"
     });
 
+    showPopup(
+      "RSVP Submitted! 💜",
+      "Thank you for confirming your attendance. We look forward to celebrating with you!"
+    );
+
   } catch (err) {
-    status.textContent =
-      "We couldn't verify or send your RSVP. Please try again.";
+    showPopup(
+      "Something Went Wrong",
+      "We couldn't verify or send your RSVP. Please check your connection and try again."
+    );
+
   } finally {
     btn.disabled = false;
     btn.textContent = "SUBMIT RSVP →";
