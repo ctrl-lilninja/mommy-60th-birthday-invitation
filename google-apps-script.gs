@@ -1,5 +1,3 @@
-// Create a Google Sheet, then paste this into Extensions > Apps Script.
-// Deploy as Web app: Execute as Me; Who has access: Anyone.
 function doPost(e) {
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
