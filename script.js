@@ -1,7 +1,7 @@
 // EDIT THESE THREE VALUES when the venue is confirmed.
 const INVITATION = {
-  venueName: "Venue to be announced",
-  venueAddress: "The celebration location will be updated soon.",
+  venueName: "Lola Cafe - Podium",
+  venueAddress: "5/F, The Podium, ADB Ave, Ortigas Center, Mandaluyong City, Kalakhang Maynila.",
   mapsUrl: "https://maps.app.goo.gl/iwV855sv4qHbb7969?g_st=ifm"
 };
 // Paste your deployed Google Apps Script Web App URL here after setup.
