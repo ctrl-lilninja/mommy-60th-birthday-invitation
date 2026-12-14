@@ -1,16 +1,113 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5efff">
+
   <title>Tita S. Salazar | 60th Birthday</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+
+  <!-- HERO LAYOUT FIX -->
+  <style>
+    .hero {
+      display: grid !important;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      grid-template-areas: "content portrait";
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-content {
+      grid-area: content;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      text-align: left;
+    }
+
+    .hero-portrait {
+      grid-area: portrait;
+      width: 100%;
+      height: min(85svh, 820px);
+      min-height: 450px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      position: relative;
+      z-index: 1;
+    }
+
+    .portrait-glow {
+      position: absolute;
+      width: 85%;
+      height: 75%;
+      bottom: 5%;
+      left: 7.5%;
+      border-radius: 50%;
+      background: rgba(151, 100, 200, 0.12);
+      filter: blur(35px);
+    }
+
+    .portrait-caption {
+      position: absolute;
+      z-index: 3;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas:
+          "portrait"
+          "content" !important;
+        gap: 0;
+        padding: 15px 18px 40px;
+      }
+
+      .hero-portrait {
+        width: 100%;
+        max-width: 520px;
+        height: min(110vw, 540px);
+        min-height: 350px;
+        margin: 0 auto;
+      }
+
+      .hero-content {
+        width: 100%;
+        text-align: center;
+        padding: 15px 5px 0;
+      }
+
+      .hero-portrait img {
+        object-position: center bottom;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -19,164 +116,354 @@
 </header>
 
 <main>
+
+  <!-- HERO SECTION -->
   <section class="hero" id="home">
-  
-<section class="hero" id="home">
 
-  <div class="hero-content">
-    <div class="ornament">✧　✦　✧</div>
+    <!-- MOMMY'S PORTRAIT -->
+    <div class="hero-portrait">
 
-    <p class="eyebrow">A MILESTONE WORTH CELEBRATING</p>
+      <div class="portrait-glow"></div>
 
-    <div class="number">
-      <span>60</span><sup>TH</sup>
+      <img
+        src="assets/mommy.png"
+        alt="Mommy S. Salazar"
+      >
+
+      <div class="portrait-caption">
+        Celebrating 60 Beautiful Years
+      </div>
+
     </div>
 
-    <p class="eyebrow">PLEASE JOIN US TO CELEBRATE</p>
+    <!-- INVITATION TEXT -->
+    <div class="hero-content">
 
-    <h1>Tita S. Salazar</h1>
+      <div class="ornament">✧　✦　✧</div>
 
-    <p class="subtitle">A beautiful life. A precious milestone.</p>
+      <p class="eyebrow">A MILESTONE WORTH CELEBRATING</p>
 
-    <div class="date">
-      <span>SUNDAY</span>
-      <b>JANUARY 03</b>
-      <span>2027</span>
+      <div class="number">
+        <span>60</span><sup>TH</sup>
+      </div>
+
+      <p class="eyebrow">PLEASE JOIN US TO CELEBRATE</p>
+
+      <h1>Tita S. Salazar</h1>
+
+      <p class="subtitle">
+        A beautiful life. A precious milestone.
+      </p>
+
+      <div class="date">
+        <span>SUNDAY</span>
+        <b>JANUARY 03</b>
+        <span>2027</span>
+      </div>
+
+      <a class="button" href="#details">
+        EXPLORE THE INVITATION ↓
+      </a>
+
+      <div class="ornament">✧　✦　✧</div>
+
     </div>
 
-    <a class="button" href="#details">
-      EXPLORE THE INVITATION ↓
-    </a>
-
-    <div class="ornament">✧　✦　✧</div>
-  </div>
-
-  <div class="hero-portrait">
-    <div class="portrait-glow"></div>
-
-    <img src="assets/mommy.png" alt="Mommy S. Salazar">
-
-    <div class="portrait-caption">
-      Celebrating 60 Beautiful Years
-    </div>
-  </div>
-
-</section>
-
-
-  <section class="intro section" id="details">
-    <p class="kicker">WITH LOVE AND GRATITUDE</p>
-    <h2>Sixty Years of<br><em>Grace & Memories</em></h2>
-    <p>Please join us as we celebrate a wonderful milestone and honor a life filled with love, laughter, and cherished memories.</p>
-    <div class="divider">✦</div>
-    <p class="script">Your presence will make this celebration even more special.</p>
   </section>
 
+
+  <!-- INTRODUCTION -->
+  <section class="intro section" id="details">
+
+    <p class="kicker">WITH LOVE AND GRATITUDE</p>
+
+    <h2>
+      Sixty Years of<br>
+      <em>Grace & Memories</em>
+    </h2>
+
+    <p>
+      Please join us as we celebrate a wonderful milestone
+      and honor a life filled with love, laughter, and
+      cherished memories.
+    </p>
+
+    <div class="divider">✦</div>
+
+    <p class="script">
+      Your presence will make this celebration even more special.
+    </p>
+
+  </section>
+
+
+  <!-- EVENT DETAILS -->
   <section class="events section">
+
     <p class="kicker">SAVE THE DATE</p>
+
     <h2>The Celebration</h2>
 
     <div class="cards">
-      <article class="card">
-        <div class="icon">✧</div>
-        <p class="kicker">WHEN</p>
-        <h3>January 3, 2027</h3>
-        <p>Sunday</p>
-        <small>Time: 10am to 2pm</small>
-      </article>
 
       <article class="card">
-        <div class="icon">⌖</div>
-        <p class="kicker">WHERE</p>
-        <h3 id="venueName">Lola Cafe - Podium</h3>
-        <p id="venueAddress">5/F, The Podium, ADB Ave, Ortigas Center, Mandaluyong City, Kalakhang Maynila.</p>
-        <a class="map-button" id="mapsButton" href="https://maps.app.goo.gl/iwV855sv4qHbb7969?g_st=ifm" target="_blank" rel="noopener">VIEW ON GOOGLE MAPS ↗</a>
+
+        <div class="icon">✧</div>
+
+        <p class="kicker">WHEN</p>
+
+        <h3>January 3, 2027</h3>
+
+        <p>Sunday</p>
+
+        <small>Time: 10am to 2pm</small>
+
       </article>
+
+
+      <article class="card">
+
+        <div class="icon">⌖</div>
+
+        <p class="kicker">WHERE</p>
+
+        <h3 id="venueName">Lola Cafe - Podium</h3>
+
+        <p id="venueAddress">
+          5/F, The Podium, ADB Ave, Ortigas Center,
+          Mandaluyong City, Kalakhang Maynila.
+        </p>
+
+        <a
+          class="map-button"
+          id="mapsButton"
+          href="https://maps.app.goo.gl/iwV855sv4qHbb7969?g_st=ifm"
+          target="_blank"
+          rel="noopener"
+        >
+          VIEW ON GOOGLE MAPS ↗
+        </a>
+
+      </article>
+
     </div>
 
-    <p class="note">Please check this invitation for any updates to the celebration details.</p>
+    <p class="note">
+      Please check this invitation for any updates
+      to the celebration details.
+    </p>
+
   </section>
 
+
+  <!-- RSVP SECTION -->
   <section class="rsvp section" id="rsvp">
+
     <p class="kicker">KINDLY RESPOND</p>
-    <h2>Will You<br><em>Celebrate With Us?</em></h2>
-    <p>We have reserved two seats for you. Kindly confirm your attendance on or before December 20. Thank you!</p>
+
+    <h2>
+      Will You<br>
+      <em>Celebrate With Us?</em>
+    </h2>
+
+    <p>
+      We have reserved two seats for you. Kindly confirm
+      your attendance on or before December 20. Thank you!
+    </p>
+
 
     <div class="choices" id="choices">
-      <button class="yes" id="yesBtn" type="button">YES, WE'LL BE THERE ✓</button>
-      <button class="no" id="noBtn" type="button">SORRY, WE CAN'T MAKE IT ×</button>
+
+      <button class="yes" id="yesBtn" type="button">
+        YES, WE'LL BE THERE ✓
+      </button>
+
+      <button class="no" id="noBtn" type="button">
+        SORRY, WE CAN'T MAKE IT ×
+      </button>
+
     </div>
 
+
+    <!-- RSVP FORM -->
     <form id="rsvpForm" class="form hidden">
+
       <div class="form-title">
+
         <div class="icon">✦</div>
+
         <h3>Guest Confirmation</h3>
-        <p>Please provide the details for your family/group. Maximum of 2 guests only.</p>
+
+        <p>
+          Please provide the details for your family/group.
+          Maximum of 2 guests only.
+        </p>
+
       </div>
 
+
       <label>Your name *</label>
-      <input name="contactName" required placeholder="Name of person submitting">
+
+      <input
+        name="contactName"
+        required
+        placeholder="Name of person submitting"
+      >
+
 
       <label>Contact number *</label>
-      <input name="phone" type="tel" required placeholder="09XX XXX XXXX">
+
+      <input
+        name="phone"
+        type="tel"
+        required
+        placeholder="09XX XXX XXXX"
+      >
+
 
       <label>Total number attending (including you) *</label>
+
       <select name="guestCount" id="guestCount" required>
         <option value="1" selected>1 person</option>
         <option value="2">2 persons</option>
       </select>
 
+
       <label>Names of everyone attending *</label>
-      <textarea name="guestNames" id="guestNames" rows="3" required placeholder="List each attendee's full name, one per line. Maximum 2 names."></textarea>
-      <small class="field-hint">Please enter no more than two names, one name per line.</small>
+
+      <textarea
+        name="guestNames"
+        id="guestNames"
+        rows="3"
+        required
+        placeholder="List each attendee's full name, one per line. Maximum 2 names."
+      ></textarea>
+
+      <small class="field-hint">
+        Please enter no more than two names, one name per line.
+      </small>
+
 
       <label>Food allergies or dietary restrictions</label>
-      <textarea name="allergies" rows="3" placeholder="List the guest's name and their allergy/restriction. Write None if not applicable."></textarea>
 
-      <label>Additional notes <small>(optional)</small></label>
-      <textarea name="notes" rows="2" placeholder="Anything else we should know?"></textarea>
+      <textarea
+        name="allergies"
+        rows="3"
+        placeholder="List the guest's name and their allergy/restriction. Write None if not applicable."
+      ></textarea>
 
-      <button class="submit" id="submitBtn" type="submit">SUBMIT RSVP →</button>
-      <p class="privacy">Your RSVP details will only be used to organize the celebration.</p>
+
+      <label>
+        Additional notes <small>(optional)</small>
+      </label>
+
+      <textarea
+        name="notes"
+        rows="2"
+        placeholder="Anything else we should know?"
+      ></textarea>
+
+
+      <button class="submit" id="submitBtn" type="submit">
+        SUBMIT RSVP →
+      </button>
+
+      <p class="privacy">
+        Your RSVP details will only be used to organize the celebration.
+      </p>
+
     </form>
 
+
+    <!-- SUCCESS MESSAGE -->
     <div class="success-confirm hidden" id="successConfirm" role="status">
+
       <div class="icon">♡</div>
+
       <h3>Thank You!</h3>
-      <p>We're looking forward to celebrating with you.</p>
-      <p class="arrival-note">Please arrive at the venue <strong>30 minutes before the event time</strong> so you won't be late. We can't wait to celebrate this special occasion with you!</p>
+
+      <p>
+        We're looking forward to celebrating with you.
+      </p>
+
+      <p class="arrival-note">
+        Please arrive at the venue
+        <strong>30 minutes before the event time</strong>
+        so you won't be late. We can't wait to celebrate
+        this special occasion with you!
+      </p>
+
     </div>
 
+
+    <!-- DECLINED RSVP MESSAGE -->
     <div class="no-confirm hidden" id="noConfirm">
+
       <div class="icon">♡</div>
+
       <h3>Thank you for letting us know.</h3>
+
       <p>We'll miss celebrating with you!</p>
-      <button type="button" id="changeResponse">Change response</button>
+
+      <button type="button" id="changeResponse">
+        Change response
+      </button>
+
     </div>
+
 
     <p id="status" role="status" class="status"></p>
+
   </section>
 
+
+  <!-- CLOSING SECTION -->
   <section class="closing section">
+
     <div class="divider">✦</div>
+
     <p class="kicker">A BEAUTIFUL CELEBRATION</p>
-    <h2>We look forward<br>to celebrating with you.</h2>
+
+    <h2>
+      We look forward<br>
+      to celebrating with you.
+    </h2>
+
     <p class="script">Tita S. Salazar</p>
+
     <p class="kicker">JANUARY 03, 2027</p>
+
   </section>
+
 </main>
 
-<footer>MADE WITH LOVE　✦　TITA S. SALAZAR • 60TH BIRTHDAY</footer>
 
+<footer>
+  MADE WITH LOVE　✦　TITA S. SALAZAR • 60TH BIRTHDAY
+</footer>
+
+
+<!-- RSVP POPUP -->
 <div id="rsvpPopup" class="popup-overlay hidden">
+
   <div class="popup-box">
+
     <div class="popup-icon">💜</div>
+
     <h2 id="popupTitle">Notice</h2>
+
     <p id="popupMessage"></p>
-    <button type="button" id="popupClose">OK, GOT IT</button>
+
+    <button type="button" id="popupClose">
+      OK, GOT IT
+    </button>
+
   </div>
+
 </div>
 
+
 <script src="script.js"></script>
+
 </body>
 </html>
