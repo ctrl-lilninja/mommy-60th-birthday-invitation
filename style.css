@@ -1,3 +1,4 @@
+
 * { box-sizing: border-box; }
 
 :root {
@@ -246,30 +247,230 @@ footer {
 .ticket-actions { margin-top: 18px; }
 .ticket-actions p { font-size: 12px; color: var(--muted); }
 #downloadTicketBtn { max-width: 320px; }
+
+/*
+  Keep the ticket area available for html2canvas.
+  The ticket itself is portrait instead of the previous 844px landscape layout.
+*/
 #ticketRenderArea {
-  position: fixed; left: -10000px; top: 0; width: 900px;
-  padding: 28px; background: #eee4f8; z-index: -1;
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 420px;
+  padding: 20px;
+  background: #eee4f8;
+  z-index: -1;
 }
+
 .ticket-card {
-  width: 844px; min-height: 430px; padding: 38px 44px;
-  background: linear-gradient(135deg,#fffaff 0%,#f0e4fb 100%);
-  border: 3px solid #9a72bd; outline: 1px solid #cbb2e2;
-  outline-offset: -12px; color: #39264d; font-family: Montserrat,sans-serif;
-  position: relative; display: flex; flex-direction: column; justify-content: space-between;
+  width: 380px;
+  min-height: 650px;
+  padding: 34px 28px;
+  background: linear-gradient(160deg,#fffaff 0%,#f0e4fb 100%);
+  border: 3px solid #9a72bd;
+  outline: 1px solid #cbb2e2;
+  outline-offset: -12px;
+  color: #39264d;
+  font-family: Montserrat,sans-serif;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
 }
-.ticket-top { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #c9b0df; padding-bottom:18px; }
-.ticket-brand { color:#704494; font:600 34px 'Cormorant Garamond',serif; letter-spacing:2px; }
-.ticket-stamp { border:1px solid #8050a5; color:#704494; padding:9px 16px; font-size:14px; letter-spacing:2px; font-weight:700; }
-.ticket-title { font:600 52px 'Cormorant Garamond',serif; color:#60358f; margin:22px 0 2px; }
-.ticket-subtitle { color:#786b83; font:italic 20px 'Cormorant Garamond',serif; }
-.ticket-names-label { margin-top:22px; font-size:12px; letter-spacing:3px; color:#80659a; font-weight:700; }
-.ticket-names { font:600 28px 'Cormorant Garamond',serif; color:#39264d; margin-top:8px; line-height:1.35; }
-.ticket-meta { display:grid; grid-template-columns:1fr 1fr 1.5fr; gap:20px; margin-top:24px; border-top:1px solid #c9b0df; padding-top:18px; }
-.ticket-meta small { display:block; font-size:11px; color:#80659a; letter-spacing:2px; margin-bottom:7px; }
-.ticket-meta strong { font-size:15px; color:#39264d; }
-.ticket-bottom { display:flex; justify-content:space-between; align-items:center; margin-top:24px; padding-top:16px; border-top:1px dashed #a98bc4; }
-.ticket-id { font-size:14px; color:#60358f; font-weight:700; letter-spacing:1px; }
-.ticket-footnote { font-size:11px; color:#786b83; margin-top:7px; }
-#ticketQr { width:100px; height:100px; padding:5px; background:#fff; }
-#ticketQr img, #ticketQr canvas { width:90px !important; height:90px !important; }
-@media (max-width:620px) { .ticket-actions .submit { width:100%; } }
+
+.ticket-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  border-bottom: 1px solid #c9b0df;
+  padding-bottom: 20px;
+}
+
+.ticket-brand {
+  color: #704494;
+  font: 600 30px 'Cormorant Garamond',serif;
+  letter-spacing: 2px;
+}
+
+.ticket-stamp {
+  border: 1px solid #8050a5;
+  color: #704494;
+  padding: 8px 15px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.ticket-title {
+  font: 600 43px 'Cormorant Garamond',serif;
+  color: #60358f;
+  margin: 25px 0 3px;
+  text-align: center;
+  line-height: 1;
+}
+
+.ticket-subtitle {
+  color: #786b83;
+  font: italic 18px 'Cormorant Garamond',serif;
+  text-align: center;
+}
+
+.ticket-names-label {
+  margin-top: 30px;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #80659a;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ticket-names {
+  font: 600 25px 'Cormorant Garamond',serif;
+  color: #39264d;
+  margin-top: 12px;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ticket-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+  border-top: 1px solid #c9b0df;
+  padding-top: 22px;
+}
+
+.ticket-meta > div {
+  text-align: center;
+}
+
+.ticket-meta small {
+  display: block;
+  font-size: 10px;
+  color: #80659a;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.ticket-meta strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #39264d;
+}
+
+.ticket-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px dashed #a98bc4;
+  gap: 8px;
+}
+
+.ticket-id {
+  font-size: 12px;
+  color: #60358f;
+  font-weight: 700;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.ticket-footnote {
+  font-size: 10px;
+  color: #786b83;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+
+/* Ticket preview / save overlay */
+.ticket-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(35, 22, 48, .88);
+}
+
+.ticket-preview-content {
+  width: 100%;
+  max-width: 440px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ticket-preview-content img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100svh - 180px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #fffaff;
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
+.ticket-preview-content p {
+  color: white;
+  font: 12px Montserrat,sans-serif;
+  text-align: center;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ticket-preview-content button,
+.ticket-preview-content a {
+  display: inline-block;
+  border: 0;
+  background: #fffaff;
+  color: #60358f;
+  padding: 12px 18px;
+  font: 700 11px Montserrat,sans-serif;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ticket-preview-content .ticket-preview-close {
+  background: transparent;
+  color: white;
+  border: 1px solid #fffaff;
+}
+
+@media (max-width: 620px) {
+  .ticket-actions .submit { width: 100%; }
+
+  #ticketRenderArea {
+    width: 420px;
+    padding: 20px;
+  }
+
+  .ticket-card {
+    width: 380px;
+    min-height: 650px;
+  }
+
+  .ticket-preview-overlay {
+    padding: 12px;
+  }
+
+  .ticket-preview-content img {
+    max-height: calc(100svh - 190px);
+  }
+}
