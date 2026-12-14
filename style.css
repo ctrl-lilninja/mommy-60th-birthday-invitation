@@ -243,3 +243,82 @@ footer {
   .date { gap: 9px; padding: 12px 10px; font-size: 9px; }
   .date b { font-size: 11px; }
 }
+
+
+/* =================================
+   HERO LAYOUT CORRECTION
+   Mommy is the main focus
+================================= */
+
+/* DESKTOP: TEXT LEFT, MOMMY RIGHT */
+.hero {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr) !important;
+  gap: 25px;
+  padding: 25px 5%;
+}
+
+.hero-content {
+  text-align: left;
+}
+
+.hero-content .date {
+  justify-content: flex-start;
+  margin-left: 0;
+}
+
+.hero-content .number span {
+  font-size: clamp(110px, 15vw, 175px);
+}
+
+.hero-portrait {
+  width: 100%;
+  max-width: 650px;
+  height: min(88svh, 820px);
+  min-height: 480px;
+  justify-self: end;
+  align-self: end;
+}
+
+.hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* MOBILE: MOMMY FIRST, TEXT BELOW */
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr !important;
+    padding: 20px 18px 40px;
+    gap: 0;
+  }
+
+  .hero-portrait {
+    order: 0 !important;
+    width: min(100%, 520px);
+    height: min(110vw, 540px);
+    min-height: 350px;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    order: 1 !important;
+    text-align: center;
+    padding: 10px 5px 0;
+  }
+
+  .hero-content .date {
+    justify-content: center;
+    margin: 16px auto;
+  }
+
+  .hero-content .number span {
+    font-size: clamp(110px, 28vw, 155px);
+  }
+
+  .hero-content h1 {
+    font-size: clamp(40px, 10vw, 55px);
+  }
+}
+
