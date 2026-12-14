@@ -92,22 +92,66 @@ function escapeTicketText(value) {
 document.getElementById("downloadTicketBtn").addEventListener("click", async () => {
   if (!currentTicket) return;
   const button = document.getElementById("downloadTicketBtn");
+  const originalText = button.textContent;
+  const sourceCard = document.getElementById("ticketCard");
   button.disabled = true;
   button.textContent = "PREPARING TICKET...";
+
+  let captureArea = null;
   try {
-    if (!window.html2canvas) throw new Error("Ticket image library did not load.");
-    const canvas = await html2canvas(document.getElementById("ticketCard"), {
-      scale: 2, backgroundColor: "#f0e4fb", useCORS: true
+    if (typeof window.html2canvas !== "function") {
+      throw new Error("The ticket image library did not load. Please refresh the page and try again.");
+    }
+    if (!sourceCard) throw new Error("The ticket is not ready. Please submit your RSVP again.");
+
+    // Capture a temporary visible copy. The original ticket is positioned far
+    // outside the viewport for layout purposes, which can cause html2canvas
+    // to capture a blank image or fail on some browsers.
+    captureArea = document.createElement("div");
+    captureArea.style.cssText = "position:fixed;left:0;top:0;width:900px;padding:28px;background:#eee4f8;z-index:2147483647;pointer-events:none;";
+    const captureCard = sourceCard.cloneNode(true);
+    captureCard.id = "ticketCardCapture";
+    captureCard.style.margin = "0";
+    captureArea.appendChild(captureCard);
+    document.body.appendChild(captureArea);
+
+    // Wait for fonts and the QR image/canvas to be ready before rendering.
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    const canvas = await window.html2canvas(captureCard, {
+      scale: 2,
+      backgroundColor: "#f0e4fb",
+      useCORS: true,
+      logging: false,
+      width: 844,
+      windowWidth: 1000
     });
+
+    const blob = await new Promise((resolve, reject) => {
+      canvas.toBlob(result => result ? resolve(result) : reject(new Error("Could not create PNG image.")), "image/png");
+    });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.download = currentTicket.ticketId + ".png";
-    link.href = canvas.toDataURL("image/png");
+    link.href = url;
+    link.style.display = "none";
+    document.body.appendChild(link);
     link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
   } catch (error) {
-    showPopup("Ticket Download Error", "Please check your internet connection and try downloading again.");
+    console.error("Ticket download failed:", error);
+    showPopup(
+      "Ticket Download Error",
+      error && error.message
+        ? error.message + " If it continues, try opening the invitation in Chrome and allow downloads."
+        : "Please refresh the invitation and try downloading again."
+    );
   } finally {
+    if (captureArea) captureArea.remove();
     button.disabled = false;
-    button.textContent = "DOWNLOAD GROUP TICKET ↓";
+    button.textContent = originalText;
   }
 });
 
