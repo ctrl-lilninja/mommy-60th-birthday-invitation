@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,12 +8,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header class="topbar">
@@ -23,23 +19,30 @@
 </header>
 
 <main>
-
   <section class="hero" id="home">
-    <div class="ornament">✧　✦　✧</div>
-    <p class="eyebrow">A MILESTONE WORTH CELEBRATING</p>
-    <div class="number"><span>60</span><sup>TH</sup></div>
-    <p class="eyebrow">PLEASE JOIN US TO CELEBRATE</p>
-    <h1>Tita S. Salazar</h1>
-    <p class="subtitle">A beautiful life. A precious milestone.</p>
+    <div class="hero-content">
+      <div class="ornament">✧　✦　✧</div>
+      <p class="eyebrow">A MILESTONE WORTH CELEBRATING</p>
+      <div class="number"><span>60</span><sup>TH</sup></div>
+      <p class="eyebrow">PLEASE JOIN US TO CELEBRATE</p>
+      <h1>Tita S. Salazar</h1>
+      <p class="subtitle">A beautiful life. A precious milestone.</p>
 
-    <div class="date">
-      <span>SUNDAY</span>
-      <b>JANUARY 03</b>
-      <span>2027</span>
+      <div class="date">
+        <span>SUNDAY</span>
+        <b>JANUARY 03</b>
+        <span>2027</span>
+      </div>
+
+      <a class="button" href="#details">EXPLORE THE INVITATION ↓</a>
+      <div class="ornament">✧　✦　✧</div>
     </div>
 
-    <a class="button" href="#details">EXPLORE THE INVITATION ↓</a>
-    <div class="ornament">✧　✦　✧</div>
+    <div class="hero-portrait" aria-label="Portrait of Tita S. Salazar">
+      <div class="portrait-glow"></div>
+      <img src="assets/mommy.png" alt="Tita S. Salazar wearing an elegant lavender gown">
+      <span class="portrait-caption">Celebrating 60 beautiful years</span>
+    </div>
   </section>
 
   <section class="intro section" id="details">
@@ -72,7 +75,7 @@
       </article>
     </div>
 
-    <p class="note">Venue details will be updated once confirmed. Please check this invitation again for the latest information.</p>
+    <p class="note">Please check this invitation for any updates to the celebration details.</p>
   </section>
 
   <section class="rsvp section" id="rsvp">
@@ -86,7 +89,6 @@
     </div>
 
     <form id="rsvpForm" class="form hidden">
-
       <div class="form-title">
         <div class="icon">✦</div>
         <h3>Guest Confirmation</h3>
@@ -107,7 +109,6 @@
 
       <label>Names of everyone attending *</label>
       <textarea name="guestNames" id="guestNames" rows="3" required placeholder="List each attendee's full name, one per line. Maximum 2 names."></textarea>
-
       <small class="field-hint">Please enter no more than two names, one name per line.</small>
 
       <label>Food allergies or dietary restrictions</label>
@@ -117,7 +118,6 @@
       <textarea name="notes" rows="2" placeholder="Anything else we should know?"></textarea>
 
       <button class="submit" id="submitBtn" type="submit">SUBMIT RSVP →</button>
-
       <p class="privacy">Your RSVP details will only be used to organize the celebration.</p>
     </form>
 
@@ -145,12 +145,10 @@
     <p class="script">Tita S. Salazar</p>
     <p class="kicker">JANUARY 03, 2027</p>
   </section>
-
 </main>
 
 <footer>MADE WITH LOVE　✦　TITA S. SALAZAR • 60TH BIRTHDAY</footer>
 
-<!-- POPUP MODAL -->
 <div id="rsvpPopup" class="popup-overlay hidden">
   <div class="popup-box">
     <div class="popup-icon">💜</div>
@@ -161,6 +159,5 @@
 </div>
 
 <script src="script.js"></script>
-
 </body>
 </html>
