@@ -24,6 +24,93 @@ const popup = document.getElementById("rsvpPopup");
 const popupTitle = document.getElementById("popupTitle");
 const popupMessage = document.getElementById("popupMessage");
 
+let currentTicket = null;
+
+function createTicketId() {
+  const randomPart = Math.random().toString(36).slice(2, 7).toUpperCase();
+  return "MOMMY60-" + Date.now().toString(36).toUpperCase() + "-" + randomPart;
+}
+
+function prepareTicket(ticketData) {
+  currentTicket = ticketData;
+  const oldArea = document.getElementById("ticketRenderArea");
+  if (oldArea) oldArea.remove();
+
+  const names = ticketData.count === 2
+    ? [ticketData.firstName, ticketData.secondName]
+    : [ticketData.firstName];
+
+  const area = document.createElement("div");
+  area.id = "ticketRenderArea";
+  area.innerHTML = `
+    <div class="ticket-card" id="ticketCard">
+      <div class="ticket-top">
+        <div class="ticket-brand">TITA S. SALAZAR</div>
+        <div class="ticket-stamp">BIRTHDAY CELEBRATION</div>
+      </div>
+      <div>
+        <div class="ticket-title">60th Birthday</div>
+        <div class="ticket-subtitle">A beautiful life. A precious milestone.</div>
+        <div class="ticket-names-label">ADMITTING GUEST${names.length > 1 ? "S" : ""}</div>
+        <div class="ticket-names">${names.map(escapeTicketText).join("<br>")}</div>
+        <div class="ticket-meta">
+          <div><small>DATE</small><strong>Sunday, January 3, 2027</strong></div>
+          <div><small>TIME</small><strong>10:00 AM – 2:00 PM</strong></div>
+          <div><small>VENUE</small><strong>Lola Cafe – The Podium</strong></div>
+        </div>
+      </div>
+      <div class="ticket-bottom">
+        <div>
+          <div class="ticket-id">TICKET ID: ${escapeTicketText(ticketData.ticketId)}</div>
+          <div class="ticket-footnote">Please present this group ticket upon arrival.</div>
+        </div>
+        <div id="ticketQr"></div>
+      </div>
+    </div>`;
+  document.body.appendChild(area);
+
+  const qrTarget = document.getElementById("ticketQr");
+  if (window.QRCode) {
+    new QRCode(qrTarget, {
+      text: "Tita S. Salazar 60th Birthday | " + ticketData.ticketId +
+        " | Guests: " + names.join(", "),
+      width: 90,
+      height: 90,
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  } else {
+    qrTarget.textContent = ticketData.ticketId;
+  }
+}
+
+function escapeTicketText(value) {
+  return String(value || "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+document.getElementById("downloadTicketBtn").addEventListener("click", async () => {
+  if (!currentTicket) return;
+  const button = document.getElementById("downloadTicketBtn");
+  button.disabled = true;
+  button.textContent = "PREPARING TICKET...";
+  try {
+    if (!window.html2canvas) throw new Error("Ticket image library did not load.");
+    const canvas = await html2canvas(document.getElementById("ticketCard"), {
+      scale: 2, backgroundColor: "#f0e4fb", useCORS: true
+    });
+    const link = document.createElement("a");
+    link.download = currentTicket.ticketId + ".png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  } catch (error) {
+    showPopup("Ticket Download Error", "Please check your internet connection and try downloading again.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "DOWNLOAD GROUP TICKET ↓";
+  }
+});
+
 function showPopup(title, message) {
   popupTitle.textContent = title;
   popupMessage.textContent = message;
@@ -150,7 +237,6 @@ form.addEventListener("submit", async (e) => {
     contactName.focus();
     return;
   }
-
   if (count === 2 && !secondName) {
     showPopup("Second Guest Required", "Please enter the full name of the second attendee.");
     guestNames.focus();
@@ -165,9 +251,7 @@ form.addEventListener("submit", async (e) => {
     const phone = form.querySelector('[name="phone"]').value.trim();
     const duplicateCheck = await checkDuplicatePhone(phone);
 
-    if (!duplicateCheck.success) {
-      throw new Error("Unable to verify contact number.");
-    }
+    if (!duplicateCheck.success) throw new Error("Unable to verify contact number.");
 
     if (duplicateCheck.duplicate) {
       showPopup(
@@ -178,25 +262,27 @@ form.addEventListener("submit", async (e) => {
     }
 
     btn.textContent = "SUBMITTING...";
-
+    const ticketId = createTicketId();
     const data = Object.fromEntries(new FormData(form).entries());
-    data.eventName = "Mommy Tita's - 60th Birthday";
+    data.eventName = "Tita S. Salazar - 60th Birthday";
     data.eventDate = "January 3, 2027";
     data.attendance = "Yes";
     data.submittedAt = new Date().toISOString();
-
-    // Contact Name is the first attendee. Guest Names now stores only attendee #2.
     data.contactName = firstName;
     data.guestCount = String(count);
     data.guestNames = count === 2 ? secondName : "";
+    data.ticketId = ticketId;
 
+    // The existing Apps Script endpoint uses no-cors, so the browser cannot read
+    // the server's response. A completed fetch is not proof of a saved spreadsheet row.
     await fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(data)
     });
 
+    prepareTicket({ ticketId, firstName, secondName, count });
     form.reset();
     updateGuestFields();
     form.classList.add("hidden");
@@ -205,13 +291,13 @@ form.addEventListener("submit", async (e) => {
     successConfirm.scrollIntoView({ behavior: "smooth", block: "center" });
 
     showPopup(
-      "RSVP Submitted! 💜",
-      "Thank you for confirming your attendance. We look forward to celebrating with you!"
+      "RSVP Received! 💜",
+      "Your group ticket is ready. Please download it and keep it for the celebration."
     );
   } catch (err) {
     showPopup(
       "Something Went Wrong",
-      "We couldn't verify or send your RSVP. Please check your connection and try again."
+      "We couldn't send your RSVP. Please check your connection and try again."
     );
   } finally {
     btn.disabled = false;

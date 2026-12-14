@@ -1,0 +1,20 @@
+MOMMY 60TH BIRTHDAY - GROUP TICKET UPDATE
+
+Website files:
+- index.html
+- style.css
+- script.js
+- assets/mommy.png (keep this image)
+
+Google Apps Script:
+1. Open the Apps Script project connected to your RSVP spreadsheet.
+2. Replace the contents of Code.gs with the supplied Code.gs.
+3. Save, then Deploy > Manage deployments > Edit > New version > Deploy.
+4. Keep the same web app deployment URL in script.js.
+
+The new Ticket ID column is added automatically to the right of existing columns. The old Guest Names heading is renamed to Second Attendee without deleting its data.
+
+The website creates one combined PNG ticket for all attendees in an RSVP, with a unique ticket ID and QR code.
+
+IMPORTANT LIMITATION:
+The website uses fetch with mode no-cors, so the browser cannot read the Apps Script response. A completed request does not prove the spreadsheet row was saved. Test by submitting a sample RSVP and checking the Google Sheet. The QR code contains ticket details/ID but there is not yet a scanning or attendance-validation system.

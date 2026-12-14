@@ -12,7 +12,8 @@ function getSheet() {
     "Guest Count",
     "Second Attendee",
     "Food Allergies / Dietary Restrictions",
-    "Additional Notes"
+    "Additional Notes",
+    "Ticket ID"
   ];
 
   if (sheet.getLastRow() === 0) {
@@ -23,6 +24,10 @@ function getSheet() {
     var oldGuestNamesIndex = currentHeaders.indexOf("Guest Names");
     if (oldGuestNamesIndex !== -1) {
       sheet.getRange(1, oldGuestNamesIndex + 1).setValue("Second Attendee");
+    }
+    var refreshedHeaders = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    if (refreshedHeaders.indexOf("Ticket ID") === -1) {
+      sheet.getRange(1, sheet.getLastColumn() + 1).setValue("Ticket ID");
     }
   }
 
@@ -110,7 +115,8 @@ function doPost(e) {
       guestCount,
       secondAttendee,
       d.allergies || "",
-      d.notes || ""
+      d.notes || "",
+      d.ticketId || ""
     ]);
 
     return ContentService
