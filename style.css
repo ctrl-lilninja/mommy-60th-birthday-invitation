@@ -143,7 +143,7 @@ h2 em { color: var(--dark); font-weight: 500; }
   border: 1px solid #d3c9d8; box-shadow: inset 0 0 0 2px #ffffff80;
 }
 .swatch.champagne { background: #F7E6CA; }
-.swatch.beige { background: #F5F5DC; }
+.swatch.beige { background: #EDE8D0; }
 .swatch.cream { background: #FFFDD0; }
 .swatch.off-white { background: #F2F0EF; }
 .swatch-item small { font-size: 9px; color: var(--muted); }
