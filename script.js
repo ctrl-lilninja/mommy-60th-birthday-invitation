@@ -104,8 +104,13 @@ phoneInput.addEventListener("input", () => {
   phoneInput.setCustomValidity(
     /^09\d{9}$/.test(phoneInput.value)
       ? ""
-      : "Use valid number."
+      : "Please put a valid number."
   );
+});
+
+phoneInput.addEventListener("invalid", (event) => {
+  event.preventDefault();
+  showPopup("Invalid Number", "Please put a valid number.");
 });
 
 // JSONP duplicate-number check.
@@ -254,7 +259,7 @@ form.addEventListener("submit", async (e) => {
     const duplicateCheck = await checkDuplicatePhone(phone);
 
     if (!duplicateCheck.success) {
-      showPopup("Invalid Number", "Use valid number.");
+      showPopup("Invalid Number", "Please put a valid number.");
       phoneInput.focus();
       return;
     }

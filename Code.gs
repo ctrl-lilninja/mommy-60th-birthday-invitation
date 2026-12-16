@@ -44,6 +44,13 @@ function normalizePhone(phone) {
   return String(phone || "").replace(/\D/g, "");
 }
 
+function normalizeStoredPhone(phone) {
+  var digits = normalizePhone(phone);
+  if (/^9\d{9}$/.test(digits)) return "0" + digits;
+  if (/^639\d{9}$/.test(digits)) return "0" + digits.substring(2);
+  return digits;
+}
+
 function isValidPhone(phone) {
   return /^09\d{9}$/.test(String(phone || ""));
 }
@@ -58,7 +65,7 @@ function doGet(e) {
   }
 
   if (!isValidPhone(phone)) {
-    result = { success: false, duplicate: false, error: "Enter an 11-digit mobile number starting with 09." };
+    result = { success: false, duplicate: false, error: "Please put a valid number." };
   } else {
     var sheet = getSheet();
     var lastRow = sheet.getLastRow();
@@ -67,7 +74,7 @@ function doGet(e) {
       : [];
 
     var duplicate = existing.some(function(row) {
-      return normalizePhone(row[0]) === phone;
+      return normalizeStoredPhone(row[0]) === phone;
     });
 
     result = { success: true, duplicate: duplicate };
@@ -113,7 +120,7 @@ function doPost(e) {
     var guestCount = Number(d.guestCount || 1);
     var secondAttendee = String(d.guestNames || "").trim();
 
-    if (!isValidPhone(phone)) throw new Error("Enter an 11-digit mobile number starting with 09.");
+    if (!isValidPhone(phone)) throw new Error("Please put a valid number.");
     if (guestCount !== 1 && guestCount !== 2) throw new Error("Guest count must be 1 or 2.");
     if (guestCount === 2 && !secondAttendee) throw new Error("The second attendee's name is required.");
     if (guestCount === 1) secondAttendee = "";
@@ -124,7 +131,7 @@ function doPost(e) {
       : [];
 
     var duplicate = existing.some(function(row) {
-      return normalizePhone(row[0]) === phone;
+      return normalizeStoredPhone(row[0]) === phone;
     });
 
     if (duplicate) {
