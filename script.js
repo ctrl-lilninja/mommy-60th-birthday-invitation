@@ -104,7 +104,7 @@ phoneInput.addEventListener("input", () => {
   phoneInput.setCustomValidity(
     /^09\d{9}$/.test(phoneInput.value)
       ? ""
-      : "Enter an 11-digit mobile number starting with 09."
+      : "Use valid number."
   );
 });
 
@@ -254,7 +254,9 @@ form.addEventListener("submit", async (e) => {
     const duplicateCheck = await checkDuplicatePhone(phone);
 
     if (!duplicateCheck.success) {
-      throw new Error("Unable to verify contact number.");
+      showPopup("Invalid Number", "Use valid number.");
+      phoneInput.focus();
+      return;
     }
 
     if (duplicateCheck.duplicate) {
