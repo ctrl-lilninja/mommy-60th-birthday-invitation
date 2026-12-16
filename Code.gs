@@ -44,6 +44,10 @@ function normalizePhone(phone) {
   return String(phone || "").replace(/\D/g, "");
 }
 
+function isValidPhone(phone) {
+  return /^09\d{9}$/.test(String(phone || ""));
+}
+
 function doGet(e) {
   var callback = String((e && e.parameter && e.parameter.callback) || "");
   var phone = normalizePhone(e && e.parameter ? e.parameter.phone : "");
@@ -53,8 +57,8 @@ function doGet(e) {
     return ContentService.createTextOutput("Invalid callback");
   }
 
-  if (!phone) {
-    result = { success: false, duplicate: false, error: "Please enter a contact number." };
+  if (!isValidPhone(phone)) {
+    result = { success: false, duplicate: false, error: "Enter an 11-digit mobile number starting with 09." };
   } else {
     var sheet = getSheet();
     var lastRow = sheet.getLastRow();
@@ -109,7 +113,7 @@ function doPost(e) {
     var guestCount = Number(d.guestCount || 1);
     var secondAttendee = String(d.guestNames || "").trim();
 
-    if (!phone) throw new Error("A contact number is required.");
+    if (!isValidPhone(phone)) throw new Error("Enter an 11-digit mobile number starting with 09.");
     if (guestCount !== 1 && guestCount !== 2) throw new Error("Guest count must be 1 or 2.");
     if (guestCount === 2 && !secondAttendee) throw new Error("The second attendee's name is required.");
     if (guestCount === 1) secondAttendee = "";

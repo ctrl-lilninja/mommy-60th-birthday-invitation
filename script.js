@@ -19,6 +19,7 @@ const guestCount = document.getElementById("guestCount");
 const guestNames = document.getElementById("guestNames");
 const secondGuestGroup = document.getElementById("secondGuestGroup");
 const contactName = document.getElementById("contactName");
+const phoneInput = document.getElementById("phone");
 
 const popup = document.getElementById("rsvpPopup");
 const popupTitle = document.getElementById("popupTitle");
@@ -97,6 +98,15 @@ function updateGuestFields() {
 }
 guestCount.addEventListener("change", updateGuestFields);
 updateGuestFields();
+
+phoneInput.addEventListener("input", () => {
+  phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 11);
+  phoneInput.setCustomValidity(
+    /^09\d{9}$/.test(phoneInput.value)
+      ? ""
+      : "Enter an 11-digit mobile number starting with 09."
+  );
+});
 
 // JSONP duplicate-number check.
 function checkDuplicatePhone(phone) {
