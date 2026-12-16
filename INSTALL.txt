@@ -16,5 +16,7 @@ The new Ticket ID column is added automatically to the right of existing columns
 
 The website creates one combined PNG ticket for all attendees in an RSVP, with a unique ticket ID and QR code.
 
+Guests who cannot attend can submit their name and reason from the decline dialog. Their response is saved as "No", and the "Decline Reason" column is added to the RSVPs sheet when the updated Code.gs runs.
+
 IMPORTANT LIMITATION:
 The website uses fetch with mode no-cors, so the browser cannot read the Apps Script response. A completed request does not prove the spreadsheet row was saved. Test by submitting a sample RSVP and checking the Google Sheet. The QR code contains ticket details/ID but there is not yet a scanning or attendance-validation system.
