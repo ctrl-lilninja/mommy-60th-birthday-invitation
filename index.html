@@ -184,6 +184,22 @@
   </div>
 </div>
 
+<div id="declinePopup" class="popup-overlay hidden">
+  <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="declineTitle">
+    <div class="popup-icon">💜</div>
+    <h2 id="declineTitle">Sorry you can't make it</h2>
+    <p>Please share your name and let us know why you can't attend.</p>
+    <form id="declineForm" class="decline-form">
+      <label for="declineName">Your name *</label>
+      <input id="declineName" name="contactName" required maxlength="120" placeholder="Enter your name">
+      <label for="declineReason">Reason *</label>
+      <textarea id="declineReason" name="reason" required maxlength="500" rows="3" placeholder="Let us know why you can't attend"></textarea>
+      <button type="submit" class="decline-submit" id="declineSubmit">SUBMIT RESPONSE →</button>
+      <button type="button" class="decline-cancel" id="declineCancel">CANCEL</button>
+    </form>
+  </div>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>

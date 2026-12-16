@@ -23,6 +23,11 @@ const contactName = document.getElementById("contactName");
 const popup = document.getElementById("rsvpPopup");
 const popupTitle = document.getElementById("popupTitle");
 const popupMessage = document.getElementById("popupMessage");
+const declinePopup = document.getElementById("declinePopup");
+const declineForm = document.getElementById("declineForm");
+const declineName = document.getElementById("declineName");
+const declineReason = document.getElementById("declineReason");
+const declineSubmit = document.getElementById("declineSubmit");
 
 function showPopup(title, message) {
   popupTitle.textContent = title;
@@ -42,6 +47,7 @@ popupStyle.textContent = `
     padding: 20px; z-index: 99999;
   }
   .popup-overlay.hidden { display: none; }
+  #rsvpPopup { z-index: 100000; }
   .popup-box {
     width: 100%; max-width: 360px; background: #fff;
     border-radius: 22px; padding: 30px 24px; text-align: center;
@@ -55,6 +61,22 @@ popupStyle.textContent = `
     width: 100%; border: none; border-radius: 30px; padding: 14px;
     background: #8050a5; color: white; font-weight: bold; cursor: pointer;
   }
+  .decline-form { text-align: left; }
+  .decline-form label {
+    display: block; margin: 14px 0 6px; color: #30243b;
+    font: 700 11px Montserrat, sans-serif;
+  }
+  .decline-form input, .decline-form textarea {
+    width: 100%; padding: 12px; border: 1px solid #d5c4e7;
+    background: white; color: #30243b; font: 13px Montserrat, sans-serif;
+    border-radius: 3px; resize: vertical;
+  }
+  .popup-box .decline-submit { margin-top: 18px; }
+  .popup-box .decline-cancel {
+    margin-top: 8px; background: transparent; color: #71627d;
+    border: 1px solid #cbb9dd;
+  }
+  .popup-box button:disabled { opacity: .65; cursor: wait; }
   @keyframes popupAppear {
     from { opacity: 0; transform: scale(.9); }
     to { opacity: 1; transform: scale(1); }
@@ -120,11 +142,67 @@ document.getElementById("yesBtn").addEventListener("click", () => {
 });
 
 document.getElementById("noBtn").addEventListener("click", () => {
-  choices.classList.add("hidden");
-  form.classList.add("hidden");
-  successConfirm.classList.add("hidden");
-  noConfirm.classList.remove("hidden");
+  declinePopup.classList.remove("hidden");
+  declineName.focus();
+});
+
+function closeDeclinePopup() {
+  declinePopup.classList.add("hidden");
+}
+
+document.getElementById("declineCancel").addEventListener("click", closeDeclinePopup);
+
+declinePopup.addEventListener("click", (event) => {
+  if (event.target === declinePopup) closeDeclinePopup();
+});
+
+declineForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
   status.textContent = "";
+
+  const name = declineName.value.trim();
+  const reason = declineReason.value.trim();
+  if (!name || !reason) {
+    showPopup("Details Required", "Please enter your name and reason.");
+    return;
+  }
+
+  if (!GOOGLE_SCRIPT_URL) {
+    showPopup("Connection Error", "The RSVP spreadsheet connection is not configured.");
+    return;
+  }
+
+  declineSubmit.disabled = true;
+  declineSubmit.textContent = "SUBMITTING...";
+
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify({
+        eventName: "Mommy Tita's - 60th Birthday",
+        eventDate: "January 3, 2027",
+        attendance: "No",
+        contactName: name,
+        reason: reason,
+        submittedAt: new Date().toISOString()
+      })
+    });
+
+    declineForm.reset();
+    closeDeclinePopup();
+    choices.classList.add("hidden");
+    form.classList.add("hidden");
+    successConfirm.classList.add("hidden");
+    noConfirm.classList.remove("hidden");
+    noConfirm.scrollIntoView({ behavior: "smooth", block: "center" });
+  } catch (error) {
+    showPopup("Something Went Wrong", "We couldn't send your response. Please check your connection and try again.");
+  } finally {
+    declineSubmit.disabled = false;
+    declineSubmit.textContent = "SUBMIT RESPONSE →";
+  }
 });
 
 document.getElementById("changeResponse").addEventListener("click", () => {
